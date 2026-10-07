@@ -33,6 +33,10 @@ beforeEach(() => {
   vault = globalThis.SplitPassVault;
 });
 
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
 const VAULT_KEY = 'splitpass.browser.vault.v1';
 const SESSION_KEY = 'splitpass.browser.session.v1';
 const skipWithoutCrypto = globalThis.crypto?.subtle ? describe : describe.skip;
@@ -89,6 +93,42 @@ skipWithoutCrypto('SplitPassVault crypto', () => {
 
     expect(sessionDoc.hardExpiresAt).toBeGreaterThan(sessionDoc.expiresAt - 1);
     expect(sessionDoc.expiresAt).toBeLessThanOrEqual(sessionDoc.hardExpiresAt);
+  });
+
+  it('keeps the session through a working day: 4 h idle window, 12 h hard cap', async () => {
+    const HOUR = 60 * 60 * 1000;
+    const start = Date.now();
+    const clock = jest.spyOn(Date, 'now');
+    clock.mockReturnValue(start);
+    await vault.initializeVault('correct horse battery');
+    const sessionDoc = session._store.get(SESSION_KEY);
+
+    expect(sessionDoc.expiresAt - start).toBe(4 * HOUR);
+    expect(sessionDoc.hardExpiresAt - start).toBe(12 * HOUR);
+
+    clock.mockReturnValue(start + 3 * HOUR);
+    expect(await vault.isUnlocked()).toBe(true);
+    clock.mockReturnValue(start + 6 * HOUR);
+    expect(await vault.isUnlocked()).toBe(true);
+    clock.mockReturnValue(start + 9 * HOUR);
+    expect(await vault.isUnlocked()).toBe(true);
+    clock.mockReturnValue(start + 11.5 * HOUR);
+    expect(await vault.isUnlocked()).toBe(true);
+    expect(session._store.get(SESSION_KEY).expiresAt - start).toBe(12 * HOUR);
+
+    clock.mockReturnValue(start + 12 * HOUR);
+    expect(await vault.isUnlocked()).toBe(false);
+  });
+
+  it('locks after 4 h without use', async () => {
+    const HOUR = 60 * 60 * 1000;
+    const start = Date.now();
+    const clock = jest.spyOn(Date, 'now');
+    clock.mockReturnValue(start);
+    await vault.initializeVault('correct horse battery');
+
+    clock.mockReturnValue(start + 4 * HOUR);
+    expect(await vault.isUnlocked()).toBe(false);
   });
 
   it('round-trips unlock with the right password and rejects the wrong one', async () => {

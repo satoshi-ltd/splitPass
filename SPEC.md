@@ -22,7 +22,7 @@ work lives in [ROADMAP.md](ROADMAP.md), shipped versions in [CHANGELOG.md](CHANG
 
 ## Current state
 
-- **1.4.24.** `package.json` and `app.json` carry the same version; Expo SDK 55, React Native 0.83, React 19, JavaScript
+- **1.4.25.** `package.json` and `app.json` carry the same version; Expo SDK 55, React Native 0.83, React 19, JavaScript
   only. iOS build number and Android version code are 14.
 - **Ships:** the mobile app (iOS with tablet support, Android) and the browser extension `split/Pass Scanner` (manifest
   version 0.1.0, Chrome and Brave unpacked, Safari through Xcode conversion). A web target (`yarn web`) exists with NFC
@@ -411,8 +411,8 @@ clicked. The popup calls the vault directly. Popup to tab messages: `splitpass.f
 - `storage.local` key `splitpass.browser.vault.v1`: `{type, createdAt, updatedAt, expiresAt, kdf, ciphertext,
   emptyCiphertext}`. `emptyCiphertext` is an encrypted empty vault under the same key so the alarm can drop expired
   data without the password.
-- `storage.session` key `splitpass.browser.session.v1`: the unlocked key exported as base64 with `expiresAt` (60 min,
-  sliding on use) and `hardExpiresAt` (8 h from unlock). Lock or reset removes it.
+- `storage.session` key `splitpass.browser.session.v1`: the unlocked key exported as base64 with `expiresAt` (4 h,
+  sliding on use) and `hardExpiresAt` (12 h from unlock). Lock or reset removes it.
 - Entry: `{id, domain, secret, username, createdAt, lastUsedAt, expiresAt, retention, useCount}`. Entries are
   de-duplicated by domain, secret and username; an existing match is renewed instead of added.
 - Reset deletes the vault and session; there is no recovery.

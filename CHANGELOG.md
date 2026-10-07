@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.25 — 2026-10-07
+
+- The browser extension stays unlocked through a working day: it locks after 4 hours without use, or 12 hours after unlock, instead of 60 minutes and 8 hours.
+
+Needs: reload the extension.
+
 ## 1.4.24 — 2026-10-02
 
 - `yarn build:store` and `yarn build:local:store` build the Android App Bundle (AAB) that Google Play needs, from a new `store` EAS profile; `build:prod` still makes the APK.

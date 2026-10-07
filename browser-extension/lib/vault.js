@@ -12,8 +12,8 @@
     { minUses: 1, ttlMs: 7 * DAY_MS },
   ];
   const EXTENDED_TTL_MS = 365 * DAY_MS;
-  const SESSION_TTL_MS = 60 * 60 * 1000;
-  const MAX_SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+  const SESSION_TTL_MS = 4 * 60 * 60 * 1000;
+  const MAX_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
   const MIN_MASTER_PASSWORD_LENGTH = 8;
   const PBKDF2_ITERATIONS = 600000;
   const PBKDF2_ITERATIONS_LEGACY = 250000;
