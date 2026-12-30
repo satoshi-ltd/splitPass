@@ -4,7 +4,7 @@
     "slug": "satoshi-ltd-splitpass",
     "owner": "satoshi-ltd",
     "scheme": "splitpass",
-    "version": "1.4.25",
+    "version": "1.4.26",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -34,7 +34,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5F1E8"
       },
-      "package": "com.satoshiltd.splitpass",
+      "package": "com.satoshilimited.splitpass",
       "versionCode": 14,
       "splash": {
         "image": "./assets/splash-icon-light.png",

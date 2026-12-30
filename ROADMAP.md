@@ -1,6 +1,6 @@
 # SplitPass roadmap
 
-Updated 2026-09-30 · 1.4.15, Expo SDK 55, browser extension 0.1.0.
+Updated 2026-12-30 · 1.4.26, Expo SDK 55, browser extension 0.1.0.
 
 This is the task pool. [SPEC.md](SPEC.md) owns current state, contracts, operations and the design system;
 [CHANGELOG.md](CHANGELOG.md) records what each version shipped; [AGENTS.md](AGENTS.md) defines how work is done.
@@ -46,7 +46,8 @@ _None._
   `verify · creator · high`
   accept: on an Android and an iOS device, the smoke flows of SPEC 11 pass with the release build: onboarding and
   master passphrase, restart and unlock, legacy vault migration to `v3`, create, reveal, split and recombine, QR scan,
-  backup export and import, auto-lock after backgrounding; failures become `bug` tasks.
+  backup export and import, auto-lock after backgrounding. On Android, update a compatibly signed 1.4.1 installation
+  in place and verify that the vault unlocks with its test entries intact. Record failures as bugs.
 - **VERIFY-NFC-SDK55** — NFC write, read and delete on hardware
   `verify · creator · normal`
   accept: an NFC tag is written from the Viewer, read in the Scanner and deleted on an Android and an iOS device with

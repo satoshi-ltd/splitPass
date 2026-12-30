@@ -8,12 +8,19 @@ const ROOT = path.join(__dirname, '..', '..');
 
 const check = (root) => spawnSync(process.execPath, [SCRIPT, root], { encoding: 'utf8' });
 
-const fixture = ({ version = '1.2.3', appVersion = '1.2.3', versionCode = 7, buildNumber = '7' }) => {
+const fixture = ({
+  version = '1.2.3',
+  appVersion = '1.2.3',
+  versionCode = 7,
+  buildNumber = '7',
+  applicationId = 'com.satoshilimited.splitpass',
+}) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'splitpass-release-'));
   fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ version }));
+  const android = { package: applicationId, versionCode };
   fs.writeFileSync(
     path.join(root, 'app.json'),
-    JSON.stringify({ expo: { version: appVersion, android: { versionCode }, ios: { buildNumber } } }),
+    JSON.stringify({ expo: { version: appVersion, android, ios: { buildNumber } } }),
   );
   return root;
 };
@@ -43,6 +50,13 @@ describe('check-release', () => {
     const { status, stderr } = check(fixture({ appVersion: '1.2.2' }));
 
     expect(stderr).toContain('app.json is 1.2.2');
+    expect(status).toBe(1);
+  });
+
+  it('rejects an Android application ID different from the one in 1.4.1', () => {
+    const { status, stderr } = check(fixture({ applicationId: 'com.satoshiltd.splitpass' }));
+
+    expect(stderr).toContain('com.satoshilimited.splitpass');
     expect(status).toBe(1);
   });
 

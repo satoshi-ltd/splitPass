@@ -22,7 +22,7 @@ work lives in [ROADMAP.md](ROADMAP.md), shipped versions in [CHANGELOG.md](CHANG
 
 ## Current state
 
-- **1.4.25.** `package.json` and `app.json` carry the same version; Expo SDK 55, React Native 0.83, React 19, JavaScript
+- **1.4.26.** `package.json` and `app.json` carry the same version; Expo SDK 55, React Native 0.83, React 19, JavaScript
   only. iOS build number and Android version code are 14.
 - **Ships:** the mobile app (iOS with tablet support, Android) and the browser extension `split/Pass Scanner` (manifest
   version 0.1.0, Chrome and Brave unpacked, Safari through Xcode conversion). A web target (`yarn web`) exists with NFC
@@ -594,8 +594,8 @@ by the creator. `--build` advances `android.versionCode` and `ios.buildNumber` t
 release. The extension's manifest version is separate.
 
 `check-release.mjs` fails unless the `package.json` version is `x.y.z`, `app.json` `expo.version` equals it,
-`android.versionCode` equals `ios.buildNumber`, the README and SPEC banners carry the version and `CHANGELOG.md` has its
-entry. It is the only automated release gate.
+`android.package` matches the application ID listed in Current state, `android.versionCode` equals `ios.buildNumber`,
+the README and SPEC banners carry the version and `CHANGELOG.md` has its entry. It is the only automated release gate.
 
 ### 10.7 Store assets
 
@@ -607,6 +607,10 @@ release-notes text.
 ### 10.8 Platform quirks
 
 - Argon2id runs natively through `react-native-argon2`, so the app needs a development or release build.
+- Android updates require the same application ID and a compatible signing certificate. Builds installed under
+  different IDs have separate vaults. To move data between them, export an encrypted backup from the source app.
+  Import replaces all secrets and settings in the target vault (see 4.3). Use an empty target or back it up separately
+  before replacing it. Verify the target unlocks and contains the expected entries before uninstalling the source app.
 - `react-native-extended-stylesheet` and `react-native-nfc-manager` need re-checking on each React Native or Expo SDK jump.
 - expo-sharing can hang on iOS when a share target is cancelled; the auto-lock guard resets on return to `active`.
 - iOS reports `inactive` while the biometric sheet is open, so biometric re-prompts key off `background` to `active` only.

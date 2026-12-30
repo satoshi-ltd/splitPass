@@ -18,6 +18,9 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`Expected an x.y.z release version, g
 const { expo } = read('app.json');
 if (expo.version !== version) fail(`package.json is ${version} but app.json is ${expo.version}`);
 
+const applicationId = 'com.satoshilimited.splitpass';
+if (expo.android.package !== applicationId) fail(`android.package must be ${applicationId} to update existing installs`);
+
 const build = String(expo.android.versionCode);
 if (build !== String(expo.ios.buildNumber)) {
   fail(`android.versionCode ${build} and ios.buildNumber ${expo.ios.buildNumber} disagree`);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.26 — 2026-12-30
+
+- Android builds keep the application ID from 1.4.1, allowing in-place updates with a compatible signing certificate.
+
+Needs: a new Android build.
+
 ## 1.4.25 — 2026-10-07
 
 - The browser extension stays unlocked through a working day: it locks after 4 hours without use, or 12 hours after unlock, instead of 60 minutes and 8 hours.
