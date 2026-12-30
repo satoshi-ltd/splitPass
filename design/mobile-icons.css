@@ -12,6 +12,7 @@
 .ic-cart-outline::before { content: "\F0111"; }
 .ic-cellphone-arrow-down::before { content: "\F09D5"; }
 .ic-check-bold::before { content: "\F0E1E"; }
+.ic-chevron-down::before { content: "\F0140"; }
 .ic-chevron-left::before { content: "\F0141"; }
 .ic-chevron-right::before { content: "\F0142"; }
 .ic-close::before { content: "\F0156"; }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "split/Pass Scanner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scan SplitPass QR codes from the popup and fill saved passwords from an in-page site panel.",
   "icons": {
     "16": "assets/icon-extension-16.png",

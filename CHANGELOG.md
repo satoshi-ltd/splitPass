@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.28 — 2026-12-30
+
+- The Android production APK uses build 15.
+- The browser extension now reports version 0.1.1.
+
+Needs: a new Android build and an extension reload.
+
 ## 1.4.27 — 2026-12-30
 
 - The app now requires iOS 16.4 or later. Android 7 and later remain supported.

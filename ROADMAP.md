@@ -1,6 +1,6 @@
 # SplitPass roadmap
 
-Updated 2026-12-30 · 1.4.27, Expo SDK 58, browser extension 0.1.0.
+Updated 2026-12-30 · 1.4.28, Expo SDK 58, browser extension 0.1.1.
 
 This is the task pool. [SPEC.md](SPEC.md) owns current state, contracts, operations and the design system;
 [CHANGELOG.md](CHANGELOG.md) records what each version shipped; [AGENTS.md](AGENTS.md) defines how work is done.
@@ -83,6 +83,74 @@ _None._
 
 ## Proposed
 
+- **EXT-SENDER-DOMAIN** — Bind content-script vault requests to their sender's site
+  `bug · agent · high`
+  accept: `browser-extension/background.js` derives the allowed domain from the browser-provided sender URL for
+  content-script requests instead of trusting `message.domain`; reveal, touch, remove and retention operations also
+  require the entry to belong to that domain. Today only `sender.id` is checked and entry operations accept any ID.
+  Tests in `browser-extension/tests/` reject a different domain, a forged domain, a missing or unsupported sender URL
+  and a foreign entry ID; same-domain and trusted extension-page flows still work. Keep `normalizeDomain` unchanged.
+- **BACKUP-SAFE-ERRORS** — Keep imported file contents out of error notifications
+  `bug · agent · high`
+  accept: `BackupService.js` maps parse, filesystem and export failures to fixed localised errors instead of appending
+  `error.message`; Settings and Unlock never display imported text or paths. Tests inject parser and filesystem errors
+  containing synthetic secret markers and assert no marker reaches the thrown error or notification; cached files
+  are still cleaned up, and a cleanup failure cannot replace the safe error with a raw exception.
+- **BACKUP-VALIDATE-BEFORE-REPLACE** — Reject malformed records before replacing the vault
+  `bug · agent · high · depends: COMPAT-GOLDEN-FIXTURES`
+  accept: validate legacy and decrypted backup records before `importBackup` changes biometrics, storage or settings.
+  `StorageService.normalizeData` currently checks the collection shape but not its records. Tests cover null records,
+  invalid field types, unsupported payloads and malformed settings, leaving the existing vault and biometric state
+  intact on rejection. All golden backups still import; validation never logs record contents or silently drops them.
+- **COMPAT-GOLDEN-FIXTURES** — Freeze what earlier versions wrote
+  `chore · agent · high`
+  accept: committed fixtures decrypt with a known passphrase in tests: a `v1`, a `v2` and a `v3` store envelope and a
+  backup archive of each kind, plus one QR / NFC payload of every type earlier versions produced (`1`–`9`, `A`, `S`,
+  `T`, `U`, and the `B` username envelope); each decodes to its known secret. The fixtures are never regenerated,
+  and a change that breaks one fails the suite. No production code changes.
+- **RISK-EXACT-PASSWORD-KEYS** — Compare repeated passwords without trimming or object-key collisions
+  `bug · agent · normal`
+  accept: `src/modules/secretRisk.js` uses exact decoded passwords as Map keys instead of trimmed strings on a plain
+  object. Tests cover `constructor`, `__proto__`, `toString`, whitespace-only passwords and values differing only in
+  leading or trailing spaces; identical passwords are flagged and distinct passwords remain distinct. No secret
+  value enters logs, errors or persisted analysis.
+- **A11Y-SECRET-ACTIONS** — Name icon-only secret controls for assistive technology
+  `feature · agent · normal`
+  accept: Home's search-clear control, SecretItem's overflow action and Viewer's overflow, copy and reveal controls
+  expose localised accessibility labels, button roles and relevant disabled or expanded state without speaking a
+  secret value. Component tests verify the rendered accessibility props and secret-free labels. Real VoiceOver and
+  TalkBack verification is a separate creator task after implementation; preserve the current visual layout.
+- **VIEWER-QR-EXPOSURE** — Decide whether opening a secret should immediately expose its QR
+  `decision · creator · normal`
+  accept: choose between the current immediate QR display and a separate explicit reveal for whole-secret QRs.
+  `Viewer.jsx` masks footer text but mounts `qrValues` immediately for ordinary passwords, cards, seeds and TOTP;
+  the QR transports the secret even while the footer looks hidden. Define background and navigation re-hiding,
+  sharing and shard behaviour before queueing implementation; preserve all payload formats. Any new interface
+  needs its own board after this product decision.
+
+- **UNLOCK-FORMAT-WIPE** — An unreadable vault envelope wipes the app without a backup prompt
+  `decision · creator · normal`
+  accept: a decision on whether `ERR_PERSISTENCE_FORMAT` (`src/screens/Unlock/Unlock.helpers.js`) keeps wiping all
+  data at once or first offers a backup import; the three-wrong-passphrases wipe is recorded in SPEC 4 either way;
+  the interface follows board UI-UNLOCK-FORMAT-WIPE.
+- **STATE-STALE-REDUCERS** — Reducers overwrite each other with a stale snapshot
+  `bug · agent · normal`
+  accept: `src/contexts/reducers/*` update through the previous state, and a test running two reducers back to back
+  keeps both updates.
+- **GENERATOR-NO-FALLBACK** — The password generator never falls back to `Math.random`
+  `bug · agent · normal`
+  accept: `src/modules/passwordGenerator.js` uses a cryptographic source available on Hermes or fails visibly; a test
+  proves no path reaches `Math.random`.
+- **NFC-PIPE-FIELDS** — A `|` in a name or username corrupts NFC records
+  `bug · agent · normal`
+  accept: NFC records round-trip names and usernames containing `|`, with the existing record format still readable.
+- **EXT-CLIPBOARD-CLEAR** — The extension clears copied secrets
+  `feature · agent · normal`
+  accept: a password copied from the popup is cleared from the clipboard after the app's timeout when unchanged; a
+  test in `browser-extension/tests/`.
+- **DEPS-DECLARE** — Review unused Expo modules
+  `chore · agent · normal`
+  accept: `expo-blur`, `expo-haptics` and `expo-linking` are removed or used. `npx expo-doctor` is clean.
 - **STYLE-NO-EXTENDED** — Retire `react-native-extended-stylesheet`
   `chore · agent · low`
   accept: no import of `react-native-extended-stylesheet` remains; styles read `src/theme/theme.js` and
@@ -103,17 +171,6 @@ _None._
   `chore · agent · low`
   accept: each subagent file points to the SPEC section it owns instead of restating contracts, and
   `.codex/subagents/release-checklist.md` matches SPEC's operations section.
-- **UNLOCK-FORMAT-WIPE** — An unreadable vault envelope wipes the app without a backup prompt
-  `decision · creator · normal`
-  accept: a decision on whether `ERR_PERSISTENCE_FORMAT` (`src/screens/Unlock/Unlock.helpers.js`) keeps wiping all
-  data at once or first offers a backup import; the three-wrong-passphrases wipe is recorded in SPEC 4 either way;
-  the interface follows board UI-UNLOCK-FORMAT-WIPE.
-- **COMPAT-GOLDEN-FIXTURES** — Freeze what earlier versions wrote
-  `chore · agent · high`
-  accept: committed fixtures decrypt with a known passphrase in tests: a `v1`, a `v2` and a `v3` store envelope and a
-  backup archive of each kind, plus one QR / NFC payload of every type earlier versions produced (`1`–`9`, `A`, `S`,
-  `T`, `U`, and the `B` username envelope); each decodes to its known secret. The fixtures are never regenerated,
-  and a change that breaks one fails the suite. No production code changes.
 - **CRYPTO-V3-PARAMS** — Read Argon2 parameters from the `v3` envelope
   `chore · agent · low · depends: COMPAT-GOLDEN-FIXTURES`
   accept: `decryptV3Envelope` (`src/modules/persistenceCrypto.js`) derives the key from the envelope's stored `k`
@@ -124,28 +181,10 @@ _None._
   `chore · agent · low`
   accept: `StorageService.persistCurrentData` no longer runs a second Argon2id derivation to verify what it just
   wrote, or a test shows the verification reuses the derived key; `v3` files stay byte-compatible.
-- **STATE-STALE-REDUCERS** — Reducers overwrite each other with a stale snapshot
-  `bug · agent · normal`
-  accept: `src/contexts/reducers/*` update through the previous state, and a test running two reducers back to back
-  keeps both updates.
-- **GENERATOR-NO-FALLBACK** — The password generator never falls back to `Math.random`
-  `bug · agent · normal`
-  accept: `src/modules/passwordGenerator.js` uses a cryptographic source available on Hermes or fails visibly; a test
-  proves no path reaches `Math.random`.
-- **NFC-PIPE-FIELDS** — A `|` in a name or username corrupts NFC records
-  `bug · agent · normal`
-  accept: NFC records round-trip names and usernames containing `|`, with the existing record format still readable.
 - **NFC-TAG-TYPES** — Android NFC assumes NTAG215
   `chore · agent · low`
   accept: `src/services/NFCService.js` reads the tag's capacity instead of hard-coding NTAG215 and refuses a payload
   that does not fit with a clear error.
-- **EXT-CLIPBOARD-CLEAR** — The extension clears copied secrets
-  `feature · agent · normal`
-  accept: a password copied from the popup is cleared from the clipboard after the app's timeout when unchanged; a
-  test in `browser-extension/tests/`.
-- **DEPS-DECLARE** — Review unused Expo modules
-  `chore · agent · normal`
-  accept: `expo-blur`, `expo-haptics` and `expo-linking` are removed or used. `npx expo-doctor` is clean.
 - **DEAD-CODE-SWEEP** — Delete what nothing reaches
   `chore · agent · low`
   accept: `src/services/QRService.js`, `src/modules/verboseDate.js`, `src/modules/pinToMnemonic.js`, `src/mocks/` and

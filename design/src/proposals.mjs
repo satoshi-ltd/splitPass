@@ -18,7 +18,52 @@ const extensionButton = '<button class="splitpass-button splitpass-button-primar
 const strengthRow = (label, icon) =>
   `<div class="m-row m-ai-c m-jc-sb m-pb-xs"><div class="m-back">${ic('chevron-left', 'l')}</div><div class="m-row m-ai-c m-gap-xs">${label}${icon}</div></div>`;
 
+const wordmark = (home = false) => home
+  ? `<div class="m-t m-xl m-c-acc">${s('split/', 'm-sb')}${s('Pass', 'm-b')}</div>`
+  : `<div class="m-t m-logo">split${s('/', 'm-c-acc')}Pass</div>`;
+
+const backupRow = (label, icon, caption = '') =>
+  `<div class="m-setting"><div class="m-setting-left"><div class="m-setting-thumb">${ic(icon)}</div><div class="m-setting-body">${t(label, 'm-sb')}${caption ? t(caption, 'm-s m-c-sec') : ''}</div></div>${ic('chevron-right', 's')}</div>`;
+
+const recoveryCopy = () => `${t(L.ONBOARDING_3_TITLE, 'm-b m-xl m-c-acc')}${t(L.ONBOARDING_3_MESSAGE, 'm-b m-l m-c-sec')}${t(L.ONBOARDING_3_DETAIL, 'm-s m-c-sec')}`;
+
 export const REVIEW = [
+  {
+    id: 'UI-BRAND-WORDMARK',
+    area: 'Brand · Home',
+    title: 'Let the slash carry the brand colour everywhere',
+    why: 'Home.jsx draws the whole wordmark in accent and mixes semibold with bold; Logo.jsx uses Doto Black with only the slash in accent. Reusing the existing Logo makes the vault feel like the same product as sign-in, with readable letterforms on the light background. This is a consolidation of the existing identity, not a new name or palette.',
+    accept: 'Home uses the existing compact Logo component; only the slash carries accent, with the component’s existing type metrics. The summary, search and navigation keep their behaviour. Refresh the Home view in the kit and verify both themes.',
+    now: spec(wordmark(true)),
+    proposed: spec(wordmark()),
+  },
+  {
+    id: 'UI-VIEWER-RISK-WRAP',
+    area: 'Viewer · warning hierarchy',
+    title: 'Give a security warning room to finish its sentence',
+    why: 'Viewer.jsx limits riskNoticeText to one line with tail ellipsis. A narrow screen or enlarged text can hide the instruction after the risk. Use the existing warning tone and a quiet bordered block; keep the complete localised sentence visible without competing with the secret name.',
+    accept: 'Viewer renders the full risk message without numberOfLines or ellipsis, using a token-styled warning block. Check combined and single risks in both themes, at a narrow width and enlarged text; risk calculation and menu actions stay unchanged.',
+    now: spec(t(L.RISK_MESSAGE_COMBINED, 'm-sb m-s m-c-wrn kit-risk-clipped'), 'kit-risk-sample'),
+    proposed: spec(`<div class="m-warn">${t(L.RISK_MESSAGE_COMBINED, 'm-sb m-s m-c-wrn')}</div>`, 'kit-risk-sample'),
+  },
+  {
+    id: 'UI-BACKUP-ROW-COPY',
+    area: 'Settings · backup discovery',
+    title: 'Name the backup before asking someone to export or import it',
+    why: 'Settings.constants.js labels the backup rows only Export and Import. The dictionary already has explicit backup titles and explanatory subtitles used elsewhere. Reuse them in the same rows so the object and encryption expectations are visible before navigation; no new setting or workflow is needed.',
+    accept: 'The two Settings rows use EXPORT_BACKUP_TITLE and IMPORT_BACKUP with their existing subtitles, wrapping at narrow widths. Keep the current callbacks, order and icons; dictionary-backed drawings and the Settings view match the implementation.',
+    now: spec(`${backupRow(L.EXPORT, 'file-download')}${backupRow(L.IMPORT, 'file-upload')}`),
+    proposed: spec(`${backupRow(L.EXPORT_BACKUP_TITLE, 'file-download', L.EXPORT_BACKUP_SUBTITLE)}${backupRow(L.IMPORT_BACKUP, 'file-upload', L.IMPORT_BACKUP_SUBTITLE)}`),
+  },
+  {
+    id: 'UI-RECOVERY-DIAGRAM',
+    area: 'Brand · onboarding slide 3',
+    title: 'Make the two-of-three promise visible in the illustration',
+    why: 'Onboarding.constants.js uses alice-bob.png for the recovery slide. The copy explains the threshold but the character illustration does not show three separate shares. Explore a square, flat Doto diagram: two selected pieces, one inactive piece, then the recovered-secret symbol. It can become a reusable brand motif if approved; the slash wordmark and audited palette remain intact.',
+    accept: 'Replace only the third slide illustration with a non-interactive two-of-three diagram, using theme tokens and the existing EN copy. Numbers identify pieces, not percentages of secret content. No usable QR, sample seed or real secret appears. Keep all four slides and verify the diagram fits short phones in both themes.',
+    now: spec(`<img class="kit-recovery-image" src="../assets/images/alice-bob.png" alt="">${recoveryCopy()}`),
+    proposed: spec(`<div class="kit-recovery-diagram" aria-hidden="true"><div class="kit-recovery-pieces"><div class="kit-recovery-piece kit-recovery-selected">1</div><div class="kit-recovery-piece kit-recovery-selected">2</div><div class="kit-recovery-piece">3</div></div>${ic('chevron-down', 'l')}<div class="kit-recovery-result">${ic('lock-outline', 'l')}</div></div>${recoveryCopy()}`),
+  },
   {
     id: 'UI-SCANNER-PERMISSION',
     area: 'Scanner · light theme',

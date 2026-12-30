@@ -742,3 +742,52 @@ body.kit {
 .kit-ext-scope .kit-type-row > span:first-child {
   color: var(--color-text-secondary);
 }
+
+.kit-risk-clipped {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kit-recovery-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+.kit-recovery-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m-space-sm);
+  min-height: 200px;
+  font-family: var(--kit-font-display);
+  font-weight: 900;
+}
+.kit-recovery-pieces {
+  display: flex;
+  gap: var(--m-space-sm);
+}
+.kit-recovery-piece,
+.kit-recovery-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  color: var(--m-content-muted);
+  font-size: var(--m-font-size-title);
+}
+.kit-recovery-selected {
+  background: var(--m-accent);
+  color: var(--m-on-accent);
+  border-color: var(--m-accent);
+}
+.kit-recovery-result {
+  color: var(--m-content);
+}
+
+.m-phone.kit-spec.kit-risk-sample {
+  max-width: 272px;
+}
