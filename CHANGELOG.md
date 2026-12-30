@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.27 — 2026-12-30
+
+- The app now requires iOS 16.4 or later. Android 7 and later remain supported.
+- Backup reminders can appear as banners and in the notification list while the app is open.
+
+Needs: new native builds for Android and iOS.
+
 ## 1.4.26 — 2026-12-30
 
 - Android builds keep the application ID from 1.4.1, allowing in-place updates with a compatible signing certificate.

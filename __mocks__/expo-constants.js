@@ -1,3 +1,3 @@
 module.exports = {
-  appOwnership: 'standalone',
+  expoVersion: null,
 };

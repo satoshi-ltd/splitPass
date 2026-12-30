@@ -4,7 +4,7 @@
     "slug": "satoshi-ltd-splitpass",
     "owner": "satoshi-ltd",
     "scheme": "splitpass",
-    "version": "1.4.26",
+    "version": "1.4.27",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -18,11 +18,6 @@
       "bundleIdentifier": "com.satoshi-limited.splitpass",
       "buildNumber": "14",
       "usesIcloudStorage": false,
-      "splash": {
-        "image": "./assets/splash-icon-light.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#F5F1E8"
-      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSFaceIDUsageDescription": "$(PRODUCT_NAME) uses Face ID to unlock your encrypted vault."
@@ -36,11 +31,6 @@
       },
       "package": "com.satoshilimited.splitpass",
       "versionCode": 14,
-      "splash": {
-        "image": "./assets/splash-icon-light.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#F5F1E8"
-      },
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.NFC"
@@ -61,6 +51,16 @@
     },
     "plugins": [
       "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon-light.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#F5F1E8",
+          "imageWidth": 200,
+          "enableFullScreenImage_legacy": true
+        }
+      ],
       [
         "expo-camera",
         {

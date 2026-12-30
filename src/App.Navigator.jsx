@@ -103,7 +103,7 @@ export const Navigator = () => {
       onStateChange={(state) => setRouteName(state.routes[state.index].name)}
       theme={getNavigationTheme(theme, colorScheme)}
     >
-      <StatusBar style={routeName === 'scanner' ? 'light' : 'dark'} translucent />
+      <StatusBar style={routeName === 'scanner' ? 'light' : 'dark'} />
 
       <Stack.Navigator initialRouteName={initialRouteName} screenOptions={screenOptions}>
         <Stack.Screen name="onboarding" component={Onboarding} options={{ headerShown: false }} />

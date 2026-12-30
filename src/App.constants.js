@@ -12,7 +12,7 @@ const FIELD = {
   PASSCODE: { mask: true, name: 'passcode', keyboard: 'numeric', maxLength: 6, placeholder: 'passcode...' },
 };
 
-const IS_EXPO = Constants.appOwnership === 'expo';
+const IS_EXPO = Boolean(Constants.expoVersion);
 
 const SECRET_TYPE = {
   PASSWORD: '1',

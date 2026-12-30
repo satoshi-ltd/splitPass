@@ -5,7 +5,7 @@ password, a payment card or a BIP39 seed phrase in a vault encrypted with a mast
 into shards that travel as QR codes or NFC tags and recombine later. A browser extension scans SplitPass QR codes and
 fills the saved passwords.
 
-**v1.4.26 · Expo SDK 55 · browser extension 0.1.0.**
+**v1.4.27 · Expo SDK 58 · browser extension 0.1.0.**
 
 - Stores passwords, payment cards and seed phrases locally, detecting seed phrases automatically.
 - Splits secrets into shards for external storage and recovers them from QR or NFC.
@@ -18,7 +18,8 @@ How each of these works, and the security contracts behind them, is in [SPEC.md]
 
 ## Develop
 
-Requires the Node version in `.nvmrc` and Yarn 1.x.
+Use the Node version in `.nvmrc` and Yarn 1.22.22. The app supports Android 7+ and iOS 16.4+.
+NFC and Argon2 require a development build. Rebuild the dev client after an Expo SDK upgrade.
 
 ```bash
 yarn install

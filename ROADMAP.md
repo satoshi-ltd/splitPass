@@ -1,6 +1,6 @@
 # SplitPass roadmap
 
-Updated 2026-12-30 · 1.4.26, Expo SDK 55, browser extension 0.1.0.
+Updated 2026-12-30 · 1.4.27, Expo SDK 58, browser extension 0.1.0.
 
 This is the task pool. [SPEC.md](SPEC.md) owns current state, contracts, operations and the design system;
 [CHANGELOG.md](CHANGELOG.md) records what each version shipped; [AGENTS.md](AGENTS.md) defines how work is done.
@@ -42,13 +42,13 @@ _None._
 
 ### Devices and stores
 
-- **VERIFY-SMOKE-SDK55** — The app on real devices after the SDK 55 upgrade
+- **VERIFY-SMOKE-SDK58** — The app on real devices after the SDK 58 upgrade
   `verify · creator · high`
-  accept: on an Android and an iOS device, the smoke flows of SPEC 11 pass with the release build: onboarding and
-  master passphrase, restart and unlock, legacy vault migration to `v3`, create, reveal, split and recombine, QR scan,
-  backup export and import, auto-lock after backgrounding. On Android, update a compatibly signed 1.4.1 installation
-  in place and verify that the vault unlocks with its test entries intact. Record failures as bugs.
-- **VERIFY-NFC-SDK55** — NFC write, read and delete on hardware
+  accept: fresh Android and iOS release builds pass the mobile flows in SPEC 11 with test data. Check the launch
+  image, back navigation and modal dismissal. On Android, update a compatibly signed 1.4.1 installation in place
+  and verify that the vault unlocks with its test entries intact. Check legacy vault migration, biometrics, QR scan
+  and sharing, backup export and import, foreground reminders and auto-lock after backgrounding. Record failures as bugs.
+- **VERIFY-NFC-SDK58** — NFC write, read and delete on hardware
   `verify · creator · normal`
   accept: an NFC tag is written from the Viewer, read in the Scanner and deleted on an Android and an iOS device with
   `react-native-nfc-manager` as installed.
@@ -83,10 +83,6 @@ _None._
 
 ## Proposed
 
-- **EXPO-55-STABILIZE** — Settle the SDK 55 integrations
-  `chore · agent · normal`
-  accept: `npx expo-doctor` is clean and the Jest suite is green with camera, notifications, sharing, document picker,
-  constants and filesystem on their SDK 55 APIs, with no deprecated-API warnings from the app's own code.
 - **STYLE-NO-EXTENDED** — Retire `react-native-extended-stylesheet`
   `chore · agent · low`
   accept: no import of `react-native-extended-stylesheet` remains; styles read `src/theme/theme.js` and
@@ -147,10 +143,9 @@ _None._
   `feature · agent · normal`
   accept: a password copied from the popup is cleared from the clipboard after the app's timeout when unchanged; a
   test in `browser-extension/tests/`.
-- **DEPS-DECLARE** — Declare what the app imports and drop what it does not
+- **DEPS-DECLARE** — Review unused Expo modules
   `chore · agent · normal`
-  accept: `qrcode` and `@expo/vector-icons` are in `package.json`; `expo-blur`, `expo-haptics` and `expo-linking` are
-  removed or used; `npx expo-doctor` is clean.
+  accept: `expo-blur`, `expo-haptics` and `expo-linking` are removed or used. `npx expo-doctor` is clean.
 - **DEAD-CODE-SWEEP** — Delete what nothing reaches
   `chore · agent · low`
   accept: `src/services/QRService.js`, `src/modules/verboseDate.js`, `src/modules/pinToMnemonic.js`, `src/mocks/` and

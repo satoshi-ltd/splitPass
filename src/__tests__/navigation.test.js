@@ -13,6 +13,11 @@ const sources = (dir) =>
 const collect = (pattern) => new Set(sources(SRC).flatMap((text) => [...text.matchAll(pattern)].map((match) => match[1])));
 
 describe('navigation', () => {
+  it('lets Android handle the edge-to-edge status bar', () => {
+    const navigator = fs.readFileSync(path.join(SRC, 'App.Navigator.jsx'), 'utf8');
+    expect(navigator).not.toMatch(/<StatusBar\b[^>]*\btranslucent\b/);
+  });
+
   it('only navigates to routes the navigators register', () => {
     const registered = collect(/<(?:Stack|Tab)\.Screen\s+name="([A-Za-z]+)"/g);
     const targets = collect(/navigate\('([A-Za-z]+)'/g);

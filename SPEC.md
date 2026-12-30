@@ -22,7 +22,7 @@ work lives in [ROADMAP.md](ROADMAP.md), shipped versions in [CHANGELOG.md](CHANG
 
 ## Current state
 
-- **1.4.26.** `package.json` and `app.json` carry the same version; Expo SDK 55, React Native 0.83, React 19, JavaScript
+- **1.4.27.** `package.json` and `app.json` carry the same version; Expo SDK 58, React Native 0.88, React 19.3, JavaScript
   only. iOS build number and Android version code are 14.
 - **Ships:** the mobile app (iOS with tablet support, Android) and the browser extension `split/Pass Scanner` (manifest
   version 0.1.0, Chrome and Brave unpacked, Safari through Xcode conversion). A web target (`yarn web`) exists with NFC
@@ -354,9 +354,9 @@ Unlock also serves `export` and `import` modes (pushed from Settings).
 - **Clipboard (7.5):** `ClipboardService.copyWithAutoClear(value, {ttlMs})`: default 10 s; `ttlMs: 0` disables clearing
   (used when the setting is off). At expiry the clipboard is wiped only if it still holds the copied value.
   `reconcilePendingClipboard` runs on return to `active`; `clearPendingClipboard` wipes unconditionally (logout).
-- **Notifications (7.6):** `NotificationsService.init` runs once after onboarding: requests permission, dismisses opened
-  notifications and schedules one weekly reminder (Saturday 08:00 local) titled `REMINDER_BACKUP`. `reminders([0])`
-  cancels it; a language change reschedules so the text follows the language.
+- **Notifications (7.6):** After onboarding, `NotificationsService.init` requests permission, dismisses the last opened
+  notification and schedules a weekly backup reminder for Saturday at 08:00 local time. Foreground reminders request a
+  banner, notification list entry and sound. `reminders([0])` cancels the reminder. A language change reschedules it.
 - **Favicons (7.7):** `FaviconService.resolve(domain)`, only when `websiteFaviconsEnabled`, domain from the secret's
   website or name: the site's `favicon.ico`, then DuckDuckGo and Google favicon endpoints; 4.5 s timeout per candidate,
   cache in `<cache>/favicons`, 60 s offline cooldown, 10 min failure cooldown, `invalidate` on image error.
@@ -537,12 +537,13 @@ one is a ROADMAP Queue task of type `ui` carrying its ID, and the generator refu
 
 ### 10.1 Baseline
 
-- Node `24.14.1` (`.nvmrc`, `engines.node >= 24.14.1`), Yarn 1.22.22 (`packageManager`), Expo SDK 55 (`resolutions`
-  pins `expo ~55.0.12`), React Native 0.83.4, React 19.2.0. `postinstall` runs `patch-package`.
+- Node `24.14.1` (`.nvmrc`, `engines.node >= 24.14.1`), Yarn 1.22.22 (`packageManager`), Expo SDK 58
+  (`expo ~58.1.5` in dependencies and resolutions), React Native 0.88.2, React 19.3.0. `postinstall` runs `patch-package`.
+- Android 7+ (compile SDK 37, target SDK 36) and iOS 16.4+ (Xcode 26.4+). The `expo-splash-screen` plugin uses
+  `assets/splash-icon-light.png` on both platforms with a width of 200 on Android and full-screen containment on iOS.
 - `patches/react-native-argon2+4.0.0.patch` replaces `jcenter()` with `mavenCentral()` in the library's Android Gradle
   file; Android build errors about that file start there.
-- `npx expo-doctor` runs after dependency or Expo config changes; `react-native-nfc-manager` is excluded from its
-  directory check (`package.json`).
+- `npx expo-doctor` runs after dependency or Expo config changes and checks every native package, including NFC.
 
 ### 10.2 Scripts (`package.json`)
 
@@ -659,7 +660,7 @@ yarn check:release
 npx expo-doctor
 ```
 
-- Jest runs with no preset and the default Node environment (`babel.config.js` uses `babel-preset-expo`). Root
+- Jest 30 runs with no preset and the default Node environment (`babel.config.js` uses `babel-preset-expo`). Root
   `__mocks__/` mocks `expo-constants`, `expo-crypto`, `expo-local-authentication`, `expo-secure-store` and
   `react-native-argon2`. The suites exercise pure modules, services with fake adapters, reducers and screen helpers.
 - Test locations: `src/modules/__tests__/` (parser, cypher, shamir, envelopes, TOTP, strength, risk, l10n, guards),

@@ -32,7 +32,12 @@ export const NotificationsService = {
     }
 
     Notifications.setNotificationHandler({
-      handleNotification: async () => ({ shouldShowAlert: true, shouldPlaySound: true, shouldSetBadge: false }),
+      handleNotification: async () => ({
+        shouldShowBanner: true,
+        shouldShowList: true,
+        shouldPlaySound: true,
+        shouldSetBadge: false,
+      }),
     });
 
     return true;
@@ -47,7 +52,7 @@ export const NotificationsService = {
   },
 
   dismissLastResponse: async () => {
-    const response = await Notifications.getLastNotificationResponseAsync();
+    const response = Notifications.getLastNotificationResponse();
     if (!response) return;
 
     await NotificationsService.dismissResponse(response);
@@ -64,7 +69,7 @@ export const NotificationsService = {
     }
 
     try {
-      await Notifications.clearLastNotificationResponseAsync();
+      Notifications.clearLastNotificationResponse();
     } catch {
       // Older platforms may not expose the response cache API.
     }
